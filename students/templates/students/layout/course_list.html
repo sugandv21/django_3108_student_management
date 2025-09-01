@@ -1,0 +1,23 @@
+{% extends "students/layout/base.html" %}
+{% block content %}
+<h2>Courses</h2>
+<a href="{% url 'course_create' %}" class="btn btn-primary mb-3">Add Course</a>
+<ul class="list-group">
+  {% for course in courses %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ course.title }}</span>
+      <span>
+        {% if user.is_staff %}
+ {% if user.is_staff %}
+  <a href="{% url 'course_edit' course.pk %}" class="btn btn-sm btn-warning">Edit</a>
+  <a href="{% url 'course_delete' course.pk %}" class="btn btn-sm btn-danger">Delete</a>
+{% endif %}
+
+{% endif %}
+      </span>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No courses found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

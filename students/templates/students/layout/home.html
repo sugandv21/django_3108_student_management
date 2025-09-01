@@ -1,0 +1,51 @@
+{% extends "students/layout/base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+  <h1 class="display-5 fw-bold">🎓 Student Management System</h1>
+  <p class="lead">Track students, courses, and enrollments with ease.</p>
+
+  {% if not user.is_authenticated %}
+    <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-2">Login</a>
+  {% else %}
+    <a href="{% url 'student_list' %}" class="btn btn-outline-light btn-lg">Browse Students</a>
+  {% endif %}
+</div>
+
+<hr>
+
+<div class="row text-center mb-5">
+  <div class="col-md-4">
+    <div class="card shadow-sm p-3">
+      <h4>Total Students</h4>
+      <p class="fs-3 fw-bold">{{ total_students }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm p-3">
+      <h4>Total Courses</h4>
+      <p class="fs-3 fw-bold">{{ total_courses }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm p-3">
+      <h4>Total Enrollments</h4>
+      <p class="fs-3 fw-bold">{{ total_enrollments }}</p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<h2 class="mb-4">Latest Enrollments</h2>
+<ul class="list-group">
+  {% for e in latest_enrollments %}
+    <li class="list-group-item">
+      {{ e.student.name }} → {{ e.course.title }} 
+      <span class="text-muted">({{ e.date }})</span>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No enrollments yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
